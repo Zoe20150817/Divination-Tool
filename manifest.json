@@ -1,0 +1,24 @@
+{
+  "name": "占卜紀錄與圖鑑",
+  "short_name": "占卜圖鑑",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#141118",
+  "theme_color": "#201a26",
+  "description": "偉特塔羅牌（含正逆位）與盧恩符文抽牌、占卜紀錄與圖鑑",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23201a26'/%3E%3Ctext x='96' y='124' font-size='96' text-anchor='middle' fill='%23e5a93c'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23201a26'/%3E%3Ctext x='256' y='330' font-size='256' text-anchor='middle' fill='%23e5a93c'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

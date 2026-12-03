@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>占卜紀錄與圖鑑</title>
+  <meta name="theme-color" content="#201a26" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 id="mainHeading">占卜紀錄與圖鑑</h1>
+      <div class="date-badge" id="todayLabel"></div>
+    </header>
+
+    <nav class="page-nav-bar" role="tablist" aria-label="切換頁面">
+      <button type="button" class="page-tab-btn active" id="pageTabDivinationBtn" data-page="divination" role="tab" aria-selected="true">
+        ✦ 占卜＋占卜結果
+      </button>
+      <button type="button" class="page-tab-btn" id="pageTabCompendiumBtn" data-page="compendium" role="tab" aria-selected="false">
+        📖 圖鑑
+      </button>
+    </nav>
+
+    <div id="divinationPage">
+      <section class="card-box">
+        <div class="toolbar-row">
+          <div class="switch-group" role="tablist" aria-label="選擇抽牌主題">
+            <button type="button" class="switch-btn active" id="themeTarotBtn" data-theme="tarot">
+              偉特塔羅牌（78 張・含正逆位）
+            </button>
+            <button type="button" class="switch-btn" id="themeRunesBtn" data-theme="runes">
+              盧恩符文（25 顆・含 Wyrd）
+            </button>
+          </div>
+
+          <div class="switch-group" role="tablist" aria-label="選擇牌陣張數">
+            <button type="button" class="switch-btn active" id="spreadSingleBtn" data-spread="single">
+              單張抽牌
+            </button>
+            <button type="button" class="switch-btn" id="spreadThreeBtn" data-spread="three">
+              三張牌陣（過去・現在・未來）
+            </button>
+          </div>
+        </div>
+
+        <div class="sub-options-row" id="runeOptionsRow">
+          <label class="toggle-label" for="includeWyrdToggle">
+            <input type="checkbox" id="includeWyrdToggle" checked />
+            <span>抽牌池納入「空白符文 / Wyrd（Blank Rune）」</span>
+          </label>
+          <span id="wyrdModeHint">現代延伸符文：象徵留白、尚未定型的空間與命運織網</span>
+        </div>
+
+        <div id="drawView" class="draw-area">
+          <div class="card-backs" id="cardBacksArea"></div>
+          <p class="draw-prompt" id="drawPromptText"></p>
+          <button type="button" class="btn-primary" id="drawBtn">開始抽牌</button>
+        </div>
+
+        <div id="resultView" class="hidden">
+          <div class="result-header">
+            <div>
+              <h2 class="no-margin" id="resultHeading">今日占卜結果</h2>
+              <div class="result-meta" id="resultSubMeta"></div>
+            </div>
+            <button type="button" class="btn-secondary btn-small" id="resetTodayBtn" title="僅供測試或重新抽取今日">重抽今日</button>
+          </div>
+
+          <div class="spread-grid" id="spreadGrid"></div>
+
+          <label for="noteInput">今日占卜筆記 / 心情紀錄</label>
+          <textarea id="noteInput" placeholder="這組塔羅牌或盧恩符文帶給你什麼啟發？記錄下今天的觀察或想法..."></textarea>
+          <div class="actions-row mt-10">
+            <span class="saved-hint" id="saveStatus"></span>
+            <button type="button" class="btn-primary" id="saveNoteBtn">儲存筆記</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="actions-row mb-12">
+          <h2 class="no-margin">歷史占卜紀錄</h2>
+          <button type="button" class="btn-secondary btn-small" id="exportJsonBtn">匯出 JSON 備份</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </section>
+    </div>
+
+    <div id="compendiumPage" class="hidden">
+      <section class="card-box" id="compendiumSection">
+        <div class="actions-row mb-12">
+          <h2 class="no-margin">牌卡與符文圖鑑</h2>
+          <div class="switch-group" role="tablist" aria-label="切換圖鑑類別">
+            <button type="button" class="switch-btn active" id="compTabTarotBtn" data-comp-theme="tarot">
+              塔羅圖鑑（78 張・正逆位）
+            </button>
+            <button type="button" class="switch-btn" id="compTabRunesBtn" data-comp-theme="runes">
+              符文圖鑑（25 顆）
+            </button>
+          </div>
+        </div>
+
+        <div class="compendium-controls">
+          <input
+            type="search"
+            id="compSearchInput"
+            placeholder="搜尋牌名、英文名、符文符號、Wyrd、正逆位關鍵字或牌意..."
+            aria-label="搜尋圖鑑"
+          />
+          <div class="filter-pills" id="compFilterPills"></div>
+        </div>
+
+        <div class="compendium-meta-bar">
+          <span id="compResultCount"></span>
+          <button type="button" class="btn-secondary btn-small" id="toggleAllCompBtn">全部展開</button>
+        </div>
+
+        <div class="compendium-grid" id="compendiumGrid"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="./cards-data.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
